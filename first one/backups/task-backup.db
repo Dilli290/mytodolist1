@@ -1,0 +1,26 @@
+
+import sqlite3
+import os
+
+SOURCE = "tasks.db"
+BACKUP_FOLDER = "backups"
+BACKUP_FILE = os.path.join(
+    BACKUP_FOLDER, "tasks-backup.db"
+)
+
+# Check whether main database exists
+if not os.path.exists(SOURCE):
+    print("Error: tasks.db not found!")
+    print("Run app.py first.")
+    raise SystemExit(1)
+
+# Create backup folder
+os.makedirs(BACKUP_FOLDER, exist_ok=True)
+
+# Create database backup
+with sqlite3.connect(SOURCE) as source:
+    with sqlite3.connect(BACKUP_FILE) as backup:
+        source.backup(backup)
+
+print("Backup completed successfully!")
+print("Backup location:", BACKUP_FILE)
